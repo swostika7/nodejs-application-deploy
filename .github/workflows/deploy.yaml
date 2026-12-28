@@ -1,24 +1,25 @@
-name: Deploy Node.JS Application to AWS
-on: 
- push:
-  branches:
-   - main 
-jobs: 
- deploys: 
-  runs-on: ubuntu-latest
+name: Deploy Node.js Application to AWS
 
-  steps: 
-   - name: checkout Code
-     uses: actions/checkout@v4
+on:
+  push:
+    branches:
+      - main
 
-   - name: Deploy via SSH
-     uses: appleboy/ssh-action@v1.0.3
-     with:
-      host: ${{ secrets.SSH_HOST}}
-      username: root
-      key: ${{secrets.SSH_KEY}}
-      script:
-       cd /root/nodejs-application-deploy
-       git pull
-       docker compose up -d --build
-       
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: root
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /root/nodejs-application-deploy
+            git pull origin main
+            docker compose up -d --build
