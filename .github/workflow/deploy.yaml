@@ -1,0 +1,21 @@
+name: Deploy Node.JS Application to AWS
+on: 
+ push:
+  branches:
+   - main 
+jobs: 
+ deploys: 
+  runs-on: ubuntu-latest
+
+  steps: 
+   - name: checkout Code
+     uses: actions/checkout@v4
+
+   - name: Deploy via SSH
+     uses: appleboy/ssh-action@v1.0.3
+     with:
+      host: ${{ secrets.SSH_HOST}}
+      username: root
+      key: ${{secrets.SSH_KEY}}
+      script:
+       
