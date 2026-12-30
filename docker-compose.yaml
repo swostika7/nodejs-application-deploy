@@ -6,3 +6,12 @@ services:
     restart: unless-stopped
     ports:
       - "8081:8080"
+
+services:
+ app: 
+  build:
+   context:
+   dockerfile: Dockerfile
+  restart: unless-stopped
+  ports:
+   - "8081::8080"
