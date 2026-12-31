@@ -3,7 +3,7 @@ const app = express()
 
 const PORT = process.env.PORT ?? 8080
 app.get('/', (req, res) => {
-    res.send('Hello node js')
+    res.send('Hello node js is running under the kubernetes server')
 })
 
 app.listen(PORT, () => {
